@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viral Stream Clip Analyzer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">AI-powered clipping workflow</p>
+          <h1>Viral Stream Clip Analyzer &amp; Auto-Editor</h1>
+          <p class="lead">
+            Add a VOD, choose a platform, and watch the app update one processing card as it prepares clips.
+          </p>
+        </div>
+        <button id="refreshBtn">Refresh</button>
+      </header>
+
+      <section class="card upload-card">
+        <h2>Upload a VOD</h2>
+        <p class="hint">Paste a link or choose a file from your device.</p>
+        <form id="uploadForm" class="upload-form">
+          <input id="vodUrl" type="url" placeholder="https://www.twitch.tv/videos/123456789" />
+          <input id="vodFile" type="file" accept="video/*" />
+          <select id="outputPlatform">
+            <option value="TikTok">TikTok</option>
+            <option value="YouTube Shorts">YouTube Shorts</option>
+            <option value="Instagram Reels">Instagram Reels</option>
+          </select>
+          <select id="clipCount">
+            <option value="1">1 clip</option>
+            <option value="2">2 clips</option>
+            <option value="3">3 clips</option>
+            <option value="4">4 clips</option>
+            <option value="5">5 clips</option>
+          </select>
+          <button type="submit">Process</button>
+        </form>
+        <div id="uploadMessage" class="message" aria-live="polite"></div>
+      </section>
+
+      <section class="card status-card">
+        <h2>Current file</h2>
+        <div id="currentVod" class="status-box"></div>
+      </section>
+
+      <section class="card clips-card">
+        <h2>Generated clips</h2>
+        <div id="clipList" class="clip-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
